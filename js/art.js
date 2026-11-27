@@ -162,59 +162,77 @@ export function starPoints(cx, cy, r, inner = 0.46) {
 
 /* ---------- 水果與圖案（<symbol>，viewBox 0 0 64 64） ---------- */
 export const SYMBOL_ART = {
+  // 三國版：仙桃
   apple: `
-    <path d="M32 21C25 12 10 16 10 33c0 14 10 25 18 23 2-.5 3-1 4-1s2 .5 4 1c8 2 18-9 18-23 0-17-15-21-22-12z" fill="url(#gApple)" stroke="#5e0c0c" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M32 21c0-6 2-10 6-13" fill="none" stroke="#4a2a12" stroke-width="3" stroke-linecap="round"/>
-    <path d="M35 15c3-8 13-8 16-4-3 7-11 8-16 4z" fill="#2f8a2f" stroke="#17501a" stroke-width="1.6"/>
-    <ellipse cx="21" cy="31" rx="3.6" ry="8" fill="#fff" opacity=".35" transform="rotate(12 21 31)"/>`,
+    <path d="M32 15c-11-4-24 5-24 20 0 13 11 23 24 23s24-10 24-23c0-15-13-24-24-20z" fill="url(#gPeach)" stroke="#8a2040" stroke-width="2"/>
+    <path d="M32 17c-4 11-4 26 0 39" stroke="#c0405a" stroke-width="2" fill="none" opacity=".55"/>
+    <path d="M32 15c2-6 8-9 15-8-2 6-8 9-15 8z" fill="#3c9a3c" stroke="#1f5a20" stroke-width="1.5"/>
+    <path d="M30 15c-4-5-10-6-15-4 3 5 9 6 15 4z" fill="#58b84e" stroke="#1f5a20" stroke-width="1.5"/>
+    <ellipse cx="21" cy="31" rx="4" ry="8" fill="#fff" opacity=".32"/>`,
+  // 美酒（酒罈）
   orange: `
-    <circle cx="32" cy="35" r="22" fill="url(#gOrange)" stroke="#8a3a05" stroke-width="2"/>
-    <g fill="#c8620c" opacity=".45"><circle cx="22" cy="40" r="1"/><circle cx="30" cy="46" r="1"/><circle cx="41" cy="42" r="1"/><circle cx="37" cy="52" r="1"/><circle cx="46" cy="33" r="1"/><circle cx="24" cy="50" r="1"/></g>
-    <path d="M32 14c-3-6 5-9 10-5-3 5-7 6-10 5z" fill="#2f8a2f" stroke="#17501a" stroke-width="1.5"/>
-    <ellipse cx="22" cy="27" rx="4" ry="7" fill="#fff" opacity=".32" transform="rotate(25 22 27)"/>`,
+    <rect x="20" y="7" width="24" height="8" rx="2" fill="#7a4a22" stroke="#3a1e0c" stroke-width="1.5"/>
+    <path d="M22 14h20v5c8 4 12 11 12 20 0 12-10 19-22 19s-22-7-22-19c0-9 4-16 12-20z" fill="url(#gJar)" stroke="#3a1e0c" stroke-width="2"/>
+    <rect x="23" y="27" width="18" height="18" fill="#d22a2a" stroke="#7a0e0e" stroke-width="1.2" transform="rotate(45 32 36)"/>
+    <text x="32" y="41" text-anchor="middle" font-family="'Noto Serif TC','Songti TC','PMingLiU','Microsoft JhengHei',serif" font-weight="900" font-size="13" fill="#1a0a04">酒</text>
+    <ellipse cx="18" cy="34" rx="3" ry="8" fill="#fff" opacity=".2"/>`,
+  // 戰馬
   papaya: `
-    <path d="M30 8c14 1 27 14 27 31 0 11-8 17-17 17C23 56 8 40 8 24 8 14 18 7 30 8z" fill="url(#gPapaya)" stroke="#0b3a22" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M30 8c-2-3-1-5 2-6" fill="none" stroke="#5a3a18" stroke-width="3" stroke-linecap="round"/>
-    <path d="M17 18c10 0 22 11 28 26" fill="none" stroke="#5fd08c" stroke-width="3" opacity=".35" stroke-linecap="round"/>`,
+    <path d="M17 58c1-10 4-19 10-25l-5-11c-1-3 1-6 4-5l11 5c9 3 15 9 17 17l1 6c0 3-3 4-5 2l-6-6c-3 6-6 12-6 17z" fill="url(#gHorse)" stroke="#2e1606" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M27 17c-7 5-11 13-11 24" stroke="#1a0c04" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <circle cx="38" cy="26" r="2.3" fill="#1a0c04"/>
+    <path d="M45 38l4 2" stroke="#1a0c04" stroke-width="2" stroke-linecap="round"/>`,
+  // 戰鼓
   bell: `
-    <path d="M32 6a4.5 4.5 0 0 1 4.5 4.5C46 13 51 22 51 34c0 8 3 12 7 15H6c4-3 7-7 7-15 0-12 5-21 14.500-23.500A4.500 4.500 0 0 1 32 6z" fill="url(#gBell)" stroke="#6b4a08" stroke-width="2" stroke-linejoin="round"/>
-    <rect x="5" y="48" width="54" height="5" rx="2.5" fill="#c99a1c" stroke="#6b4a08" stroke-width="1.5"/>
-    <circle cx="32" cy="57" r="5" fill="#e0b132" stroke="#6b4a08" stroke-width="1.5"/>
-    <path d="M20 22c-3 5-4 11-4 17" stroke="#fff6c0" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round"/>`,
+    <path d="M45 5l13 16M51 3l10 13" stroke="#7a4a20" stroke-width="3" stroke-linecap="round"/>
+    <path d="M10 22v20c0 6 10 10 22 10s22-4 22-10V22" fill="url(#gDrum)" stroke="#5a1a0a" stroke-width="2"/>
+    <ellipse cx="32" cy="22" rx="22" ry="8" fill="#f2dca6" stroke="#5a1a0a" stroke-width="2"/>
+    <g fill="#f2c21c" stroke="#6a4a08" stroke-width=".6"><circle cx="14" cy="31" r="1.8"/><circle cx="22" cy="34" r="1.8"/><circle cx="32" cy="35" r="1.8"/><circle cx="42" cy="34" r="1.8"/><circle cx="50" cy="31" r="1.8"/><circle cx="14" cy="45" r="1.8"/><circle cx="22" cy="48" r="1.8"/><circle cx="32" cy="49" r="1.8"/><circle cx="42" cy="48" r="1.8"/><circle cx="50" cy="45" r="1.8"/></g>`,
+  // 帥旗
   watermelon: `
-    <path d="M3 24a29 29 0 0 0 58 0z" fill="#1d6b2b" stroke="#0f3f18" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M8 24a24 24 0 0 0 48 0z" fill="#f4f1d8"/>
-    <path d="M10.500 24a21.500 21.500 0 0 0 43 0z" fill="url(#gMelon)"/>
-    <g fill="#201010"><ellipse cx="22" cy="33" rx="1.8" ry="3" transform="rotate(-20 22 33)"/><ellipse cx="32" cy="38" rx="1.8" ry="3"/><ellipse cx="42" cy="33" rx="1.8" ry="3" transform="rotate(20 42 33)"/><ellipse cx="27" cy="45" rx="1.6" ry="2.6" transform="rotate(-10 27 45)"/><ellipse cx="38" cy="45" rx="1.6" ry="2.6" transform="rotate(10 38 45)"/></g>`,
+    <path d="M14 5v55" stroke="#5a3a1a" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M16 8H54L49 14L54 20L49 26L54 32L49 38H16Z" fill="url(#gFlag)" stroke="#6a0c0c" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="33" y="30" text-anchor="middle" font-family="'Noto Serif TC','Songti TC','PMingLiU','Microsoft JhengHei',serif" font-weight="900" font-size="18" fill="#ffe9a0">帥</text>`,
+  // 虎符
   star: `
-    <polygon points="${starPoints(19, 34, 17)}" fill="url(#gStar)" stroke="#a45a00" stroke-width="2" stroke-linejoin="round"/>
-    <polygon points="${starPoints(45, 34, 17)}" fill="url(#gStar)" stroke="#a45a00" stroke-width="2" stroke-linejoin="round"/>`,
+    <path d="M9 41c0-13 11-25 27-27 10-1 19 4 19 13 0 11-11 21-25 23-13 2-21-2-21-9z" fill="url(#gBronze)" stroke="#4a3208" stroke-width="2"/>
+    <path d="M23 22l6 8M31 18l5 9M40 18l3 9M17 32l7 5" stroke="#3a2606" stroke-width="2.4" stroke-linecap="round"/>
+    <text x="36" y="46" text-anchor="middle" font-family="'Noto Serif TC','Songti TC','PMingLiU','Microsoft JhengHei',serif" font-weight="900" font-size="14" fill="#3a2606">符</text>`,
+  // 七星
   seven: `
-    <text x="32" y="50" text-anchor="middle" font-family="Impact,'Arial Black','Haettenschweiler',sans-serif" font-weight="900" font-size="50" letter-spacing="-3" fill="url(#gSeven)" stroke="#5e0c1c" stroke-width="2.6" paint-order="stroke" stroke-linejoin="round">77</text>`,
+    <circle cx="32" cy="32" r="27" fill="url(#gNight)" stroke="#d8b040" stroke-width="2.5"/>
+    <path d="M13 22L21 19L29 23L35 30L45 29L50 39L40 43" stroke="#ffe680" stroke-width="1.4" fill="none" opacity=".55"/>
+    <g fill="#ffe680"><circle cx="13" cy="22" r="2.6"/><circle cx="21" cy="19" r="2.6"/><circle cx="29" cy="23" r="2.6"/><circle cx="35" cy="30" r="2.6"/><circle cx="45" cy="29" r="2.6"/><circle cx="50" cy="39" r="2.6"/><circle cx="40" cy="43" r="2.6"/></g>
+    <text x="32" y="55" text-anchor="middle" font-family="'Noto Serif TC','Songti TC','PMingLiU','Microsoft JhengHei',serif" font-weight="900" font-size="10" fill="#fff2c0">七星</text>`,
+  // 玉璽
   bar: `
-    <g font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="12" text-anchor="middle">
-      <rect x="6" y="8" width="52" height="15" rx="2.5" fill="#2b2b30" stroke="#0c0c0e" stroke-width="1.5"/><text x="32" y="20" fill="#f1f1ee">BAR</text>
-      <rect x="6" y="25" width="52" height="15" rx="2.5" fill="#2b2b30" stroke="#0c0c0e" stroke-width="1.5"/><text x="32" y="37" fill="#f1f1ee">BAR</text>
-      <rect x="6" y="42" width="52" height="15" rx="2.5" fill="#2b2b30" stroke="#0c0c0e" stroke-width="1.5"/><text x="32" y="54" fill="#f1f1ee">BAR</text>
-    </g>`,
+    <path d="M21 30c0-9 5-15 11-15s11 6 11 15" fill="url(#gJade)" stroke="#1d4a32" stroke-width="2"/>
+    <circle cx="28" cy="22" r="3" fill="#e4fff0" opacity=".55"/>
+    <rect x="12" y="29" width="40" height="25" rx="3" fill="url(#gJade)" stroke="#1d4a32" stroke-width="2"/>
+    <rect x="17" y="35" width="30" height="14" rx="1.5" fill="#c8231f"/>
+    <text x="32" y="46.5" text-anchor="middle" font-family="'Noto Serif TC','Songti TC','PMingLiU','Microsoft JhengHei',serif" font-weight="900" font-size="10.5" fill="#fff4d8">玉璽</text>`,
   bar50: `
-    <g font-family="Arial Black,Arial,sans-serif" font-weight="900" text-anchor="middle">
-      <rect x="6" y="6" width="52" height="15" rx="2.5" fill="#2b2b30" stroke="#0c0c0e" stroke-width="1.5"/><text x="32" y="18" font-size="12" fill="#f1f1ee">BAR</text>
-      <text x="32" y="45" font-size="25" fill="#2b2b30" stroke="#f4efe0" stroke-width="2" paint-order="stroke">50</text>
-      <rect x="6" y="43" width="52" height="15" rx="2.5" fill="#2b2b30" stroke="#0c0c0e" stroke-width="1.5"/><text x="32" y="55" font-size="12" fill="#f1f1ee">BAR</text>
-    </g>`,
+    <g transform="translate(17 0) scale(.47)">
+    <path d="M21 30c0-9 5-15 11-15s11 6 11 15" fill="url(#gJade)" stroke="#1d4a32" stroke-width="2"/>
+    <circle cx="28" cy="22" r="3" fill="#e4fff0" opacity=".55"/>
+    <rect x="12" y="29" width="40" height="25" rx="3" fill="url(#gJade)" stroke="#1d4a32" stroke-width="2"/>
+    <rect x="17" y="35" width="30" height="14" rx="1.5" fill="#c8231f"/>
+    <text x="32" y="46.5" text-anchor="middle" font-family="'Noto Serif TC','Songti TC','PMingLiU','Microsoft JhengHei',serif" font-weight="900" font-size="10.5" fill="#fff4d8">玉璽</text></g>
+    <text x="32" y="56" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="19" fill="#c8231f" stroke="#fff4d8" stroke-width="2.4" paint-order="stroke">50</text>`,
   bar100: `
-    <g font-family="Arial Black,Arial,sans-serif" font-weight="900" text-anchor="middle">
-      <rect x="6" y="6" width="52" height="15" rx="2.5" fill="#2b2b30" stroke="#0c0c0e" stroke-width="1.5"/><text x="32" y="18" font-size="12" fill="#f1f1ee">BAR</text>
-      <text x="32" y="44" font-size="22" fill="#2b2b30" stroke="#f4efe0" stroke-width="2" paint-order="stroke">100</text>
-      <rect x="6" y="43" width="52" height="15" rx="2.5" fill="#2b2b30" stroke="#0c0c0e" stroke-width="1.5"/><text x="32" y="55" font-size="12" fill="#f1f1ee">BAR</text>
-    </g>`,
+    <g transform="translate(17 0) scale(.47)">
+    <path d="M21 30c0-9 5-15 11-15s11 6 11 15" fill="url(#gJade)" stroke="#1d4a32" stroke-width="2"/>
+    <circle cx="28" cy="22" r="3" fill="#e4fff0" opacity=".55"/>
+    <rect x="12" y="29" width="40" height="25" rx="3" fill="url(#gJade)" stroke="#1d4a32" stroke-width="2"/>
+    <rect x="17" y="35" width="30" height="14" rx="1.5" fill="#c8231f"/>
+    <text x="32" y="46.5" text-anchor="middle" font-family="'Noto Serif TC','Songti TC','PMingLiU','Microsoft JhengHei',serif" font-weight="900" font-size="10.5" fill="#fff4d8">玉璽</text></g>
+    <text x="32" y="56" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="17" fill="#c8231f" stroke="#fff4d8" stroke-width="2.4" paint-order="stroke">100</text>`,
+  // 錦囊（再一次）
   oncemore: `
-    <rect x="3" y="9" width="58" height="46" rx="6" fill="#16331a" stroke="#0a1a0c" stroke-width="2"/>
-    <g font-family="Arial Black,Impact,sans-serif" font-weight="900" text-anchor="middle" stroke="#0a3a12" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">
-      <text x="32" y="30" font-size="19" fill="#9cff4a">ONCE</text>
-      <text x="32" y="50" font-size="19" fill="#d8ff3c">MORE</text>
-    </g>`,
+    <path d="M25 16c2 2 4 5 7 6 3-1 5-4 7-6" fill="#c8231f" stroke="#6a0c18" stroke-width="1.5"/>
+    <path d="M20 22c-6 8-8 18-6 26 2 8 10 10 18 10s16-2 18-10c2-8 0-18-6-26z" fill="url(#gPouch)" stroke="#6a0c18" stroke-width="2"/>
+    <path d="M21 23c5-3 17-3 22 0" stroke="#f2c21c" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <text x="32" y="46" text-anchor="middle" font-family="'Noto Serif TC','Songti TC','PMingLiU','Microsoft JhengHei',serif" font-weight="900" font-size="12.5" fill="#ffe9a0">錦囊</text>`,
 };
 
 export function symbolDefs() {
@@ -223,13 +241,15 @@ export function symbolDefs() {
   const rgrad = (id, stops, cx = 0.35, cy = 0.3) =>
     `<radialGradient id="${id}" cx="${cx}" cy="${cy}" r="0.8">${stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</radialGradient>`;
   const defs = [
-    rgrad('gApple', [[0, '#ff6a5a'], [0.45, '#d92020'], [1, '#8d0d12']]),
-    rgrad('gOrange', [[0, '#ffc15a'], [0.5, '#f58a14'], [1, '#c4560a']]),
-    grad('gPapaya', [[0, '#35a870'], [0.5, '#1c7a4a'], [1, '#0d4a2b']], 1, 1),
-    grad('gBell', [[0, '#fff0a0'], [0.4, '#e9bc2c'], [1, '#a8780c']], 1, 0.4),
-    rgrad('gMelon', [[0, '#ff7d72'], [1, '#d7242f']], 0.5, 0.1),
-    rgrad('gStar', [[0, '#fff49a'], [0.6, '#ffd21f'], [1, '#f09a10']]),
-    grad('gSeven', [[0, '#ff6a78'], [0.55, '#e2203c'], [1, '#a1102a']]),
+    rgrad('gPeach', [[0, '#fff0e6'], [0.45, '#ff9aaa'], [1, '#d8344e']]),
+    grad('gJar', [[0, '#c8844a'], [0.6, '#8a4e22'], [1, '#5a2e10']], 1, 0.6),
+    grad('gHorse', [[0, '#c8783a'], [1, '#6a3412']], 1, 1),
+    grad('gDrum', [[0, '#ff6a4a'], [0.5, '#c8281c'], [1, '#7a120a']]),
+    grad('gFlag', [[0, '#e8342a'], [1, '#8a0e0e']], 1, 1),
+    rgrad('gBronze', [[0, '#ffe08a'], [0.6, '#d0982a'], [1, '#8a5a10']]),
+    rgrad('gNight', [[0, '#2a4a9a'], [1, '#0a1640']], 0.4, 0.35),
+    grad('gJade', [[0, '#b8f0cc'], [0.5, '#5cc08a'], [1, '#237a4e']], 1, 1),
+    rgrad('gPouch', [[0, '#ff7a86'], [0.55, '#d8203a'], [1, '#8a0a20']]),
   ].join('');
   const syms = Object.entries(SYMBOL_ART)
     .map(([id, body]) => `<symbol id="sym-${id}" viewBox="0 0 64 64" overflow="visible">${body}</symbol>`).join('');

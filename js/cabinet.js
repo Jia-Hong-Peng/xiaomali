@@ -1,4 +1,4 @@
-// 木紋水果瑪莉機台外觀：以單一 SVG（viewBox 600x1180）繪製，所有實體零件皆為可操作的 SVG 群組。
+// 三國小瑪莉機台外觀（由木紋水果瑪莉改版）：以單一 SVG（viewBox 600x1180）繪製，所有實體零件皆為可操作的 SVG 群組。
 // 版面依參考機台照片（reference/）：玻璃窗上緣兩組紅色七段顯示（中獎分 / 投幣分）、
 // 棋盤下緣一排「最高倍數 + 圖案 + 各門押分計數」、面板上兩排圓形橘色街機按鍵
 // （PAY、WIN↔CREDIT、DOUBLE UP BET、START；八個押分鍵分兩組）、右上角金屬投幣器。
@@ -48,6 +48,7 @@ function defs(woodUrl, grainUrl, graniteUrl) {
   <linearGradient id="gMech" x1="0" y1="0" x2="1" y2="0">
     <stop offset="0" stop-color="#8d9297"/><stop offset=".25" stop-color="#e9ecee"/><stop offset=".55" stop-color="#b3b8bc"/><stop offset="1" stop-color="#7b8085"/>
   </linearGradient>
+  <linearGradient id="gBarFill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffcf4a"/><stop offset="1" stop-color="#ff6a1a"/></linearGradient>
   <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ecd2"/><stop offset="1" stop-color="#e0d4aa"/></linearGradient>
   <radialGradient id="gScrew" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f3e9c8"/><stop offset=".6" stop-color="#a08a52"/><stop offset="1" stop-color="#4a3a1a"/></radialGradient>
   <linearGradient id="gSign" x1="0" y1="0" x2="0" y2="1">
@@ -161,7 +162,7 @@ export function buildCabinet(root) {
   }).join('');
 
   const svg = `
-<svg id="cabinet" xmlns="${SVGNS}" viewBox="0 0 ${VB_W} ${VB_H}" preserveAspectRatio="xMidYMid meet" role="application" aria-label="水果瑪莉機台" focusable="false">
+<svg id="cabinet" xmlns="${SVGNS}" viewBox="0 0 ${VB_W} ${VB_H}" preserveAspectRatio="xMidYMid meet" role="application" aria-label="三國小瑪莉機台" focusable="false">
   <defs>${defs(woodUrl, grainUrl, graniteUrl)}</defs>
 
   <!-- 機身木紋 -->
@@ -174,13 +175,17 @@ export function buildCabinet(root) {
   <rect x="22" y="16" width="420" height="72" rx="8" fill="#1a0e07" stroke="url(#gBrass)" stroke-width="4"/>
   <rect x="30" y="23" width="404" height="58" rx="5" fill="url(#gSign)" stroke="#8a2a10" stroke-width="2"/>
   <g font-family="${FONT_SERIF}" font-weight="900" text-anchor="middle">
-    <text x="234" y="70" font-size="46" letter-spacing="10" fill="#2a0a05" opacity=".55">小瑪莉</text>
-    <text x="232" y="68" font-size="46" letter-spacing="10" fill="#d3191f" stroke="#fff3c4" stroke-width="3" paint-order="stroke" stroke-linejoin="round">小瑪莉</text>
+    <text x="262" y="69" font-size="40" letter-spacing="6" fill="#2a0a05" opacity=".55">三國小瑪莉</text>
+    <text x="260" y="67" font-size="40" letter-spacing="6" fill="#c8141c" stroke="#fff3c4" stroke-width="3" paint-order="stroke" stroke-linejoin="round">三國小瑪莉</text>
   </g>
-  <text x="44" y="46" font-family="${FONT_SANS}" font-weight="900" font-size="11" fill="#8a2a10" letter-spacing="2">FRUIT</text>
-  <text x="44" y="61" font-family="${FONT_SANS}" font-weight="900" font-size="11" fill="#8a2a10" letter-spacing="2">MARY</text>
-  <text x="420" y="46" text-anchor="end" font-family="${FONT_SANS}" font-weight="900" font-size="11" fill="#8a2a10">水果</text>
-  <text x="420" y="61" text-anchor="end" font-family="${FONT_SANS}" font-weight="900" font-size="11" fill="#8a2a10">瑪莉</text>
+  <g class="btn" id="btn-sound" data-act="sound" role="switch" tabindex="0" aria-checked="true" aria-label="音效開關">
+    <rect class="hit" x="36" y="26" width="72" height="52" fill="transparent"/>
+    <text x="60" y="44" text-anchor="middle" font-family="${FONT_SANS}" font-weight="900" font-size="11" fill="#8a2a10">音效</text>
+    <rect x="40" y="50" width="40" height="16" rx="8" fill="#3a1a08" stroke="#8a2a10" stroke-width="1.5"/>
+    <g class="cap"><circle id="soundKnob" cx="72" cy="58" r="6.5" fill="url(#gChrome)" stroke="#333" stroke-width="1"/></g>
+  </g>
+  <text x="424" y="46" text-anchor="end" font-family="${FONT_SANS}" font-weight="900" font-size="11" fill="#8a2a10">群雄</text>
+  <text x="424" y="61" text-anchor="end" font-family="${FONT_SANS}" font-weight="900" font-size="11" fill="#8a2a10">逐鹿</text>
   ${screw(35, 29, 3.4)}${screw(429, 29, 3.4)}${screw(35, 75, 3.4)}${screw(429, 75, 3.4)}
 
   <!-- 投幣器（金屬，參考照片 6：銀灰顆粒面板、上方投幣槽、中間黑色窗、下方退幣桿）：點一下投入一枚 NT$10 -->
@@ -213,7 +218,7 @@ export function buildCabinet(root) {
     <polygon points="318,112 552,112 566,126 566,160 552,174 318,174 304,160 304,126" fill="#c4401c" stroke="#4a1006" stroke-width="2"/>
     <polygon points="312,131 558,131 558,165 550,170 320,170 312,165" fill="#120504"/>
     <g font-family="${FONT_SANS}" font-weight="900" font-size="12.5" text-anchor="middle" fill="#ffe0b0" letter-spacing="2">
-      <text x="165" y="125">中獎金額</text><text x="435" y="125">投幣金額</text>
+      <text x="165" y="125">中　獎</text><text x="435" y="125">軍　資</text>
     </g>
     <g id="leds"></g>
 
@@ -226,26 +231,30 @@ export function buildCabinet(root) {
       <rect x="114" y="264" width="372" height="372" rx="3" fill="none" stroke="#d2262f" stroke-width="2"/>
       <g clip-path="url(#cpCenter)">${rays}</g>
       <g font-family="${FONT_SERIF}" font-weight="900" text-anchor="middle">
-        <text x="303" y="324" font-size="54" letter-spacing="8" fill="#000" opacity=".45">小瑪莉</text>
-        <text x="300" y="321" font-size="54" letter-spacing="8" fill="#ffd23c" stroke="#b3141c" stroke-width="5.5" paint-order="stroke" stroke-linejoin="round">小瑪莉</text>
+        <text id="hudStage" x="300" y="304" font-size="30" letter-spacing="3" fill="#ffd23c" stroke="#7a0e10" stroke-width="5" paint-order="stroke" stroke-linejoin="round">三國小瑪莉</text>
       </g>
-      <text x="300" y="340" text-anchor="middle" font-family="${FONT_SANS}" font-weight="900" font-size="12" letter-spacing="6" fill="#fff6d0">FRUIT MARY</text>
-      <use href="#sym-apple" x="140" y="346" width="54" height="54"/>
-      <use href="#sym-bell" x="406" y="346" width="54" height="54"/>
-      <g transform="translate(263 346) scale(.72)">${MARY_ART}</g>
-      <!-- 比大小的數字顯示（猜大小時顯示開出的數字） -->
-      <rect x="262" y="432" width="76" height="40" rx="4" fill="#090504" stroke="#4a331a" stroke-width="1.4"/>
+      <text id="hudBoss" x="300" y="330" text-anchor="middle" font-family="${FONT_SANS}" font-weight="800" font-size="13.5" fill="#ffd0a0" stroke="#0a1a3a" stroke-width="2.4" paint-order="stroke"></text>
+      <text x="142" y="356" font-family="${FONT_SANS}" font-weight="900" font-size="12.5" fill="#fff6d0">目標戰功</text>
+      <rect x="140" y="362" width="320" height="20" rx="10" fill="#071228" stroke="#d8b040" stroke-width="2"/>
+      <rect id="hudBar" x="142" y="364" width="0" height="16" rx="8" fill="url(#gBarFill)"/>
+      <text id="hudMerit" x="300" y="377" text-anchor="middle" font-family="${FONT_SANS}" font-weight="900" font-size="12.5" fill="#fff" stroke="#071228" stroke-width="2.4" paint-order="stroke"></text>
+      <text x="190" y="412" text-anchor="middle" font-family="${FONT_SANS}" font-weight="900" font-size="12" fill="#fff6d0">剩餘局數</text>
+      <rect x="152" y="418" width="76" height="40" rx="4" fill="#090504" stroke="#4a331a" stroke-width="1.4"/>
+      <g id="spinsLed"></g>
+      <text x="410" y="412" text-anchor="middle" font-family="${FONT_SANS}" font-weight="900" font-size="12" fill="#fff6d0">比大小</text>
+      <rect x="372" y="418" width="76" height="40" rx="4" fill="#090504" stroke="#4a331a" stroke-width="1.4"/>
       <g id="duDigits"></g>
+      <use href="#sym-seven" x="276" y="410" width="48" height="48"/>
       <!-- 狀態顯示窗 -->
-      <rect x="133" y="484" width="334" height="76" rx="6" fill="#0a0504" stroke="url(#gBrass)" stroke-width="4"/>
+      <rect x="133" y="476" width="334" height="76" rx="6" fill="#0a0504" stroke="url(#gBrass)" stroke-width="4"/>
       <g id="msg" font-family="${FONT_SANS}" font-weight="900" text-anchor="middle" fill="#ffb02e" filter="url(#fGlow)">
-        <text id="msg1" x="300" y="520" font-size="27">請投幣</text>
-        <text id="msg2" x="300" y="545" font-size="15" font-weight="700" fill="#ff8a2a">NT$10 一枚</text>
+        <text id="msg1" x="300" y="512" font-size="27">投幣開戰</text>
+        <text id="msg2" x="300" y="537" font-size="15" font-weight="700" fill="#ff8a2a">按投幣器或 START</text>
       </g>
-      <g font-family="${FONT_SANS}" font-weight="800" text-anchor="middle" fill="#fff6d0" stroke="#0e3a78" stroke-width="2.6" paint-order="stroke" font-size="12">
-        <text x="300" y="584">ONCE MORE 再送 1～3 個燈</text>
-        <text x="300" y="602">猜小 1–6　猜大 8–13　猜對加倍</text>
-        <text x="300" y="620">小圖 ×2　大圖 ×最高倍　BAR 100 最大獎</text>
+      <g font-family="${FONT_SANS}" font-weight="800" text-anchor="middle" fill="#fff6d0" stroke="#0e3a78" stroke-width="2.6" paint-order="stroke" font-size="12.5">
+        <text id="hudInfo0" x="300" y="578"></text>
+        <text id="hudInfo1" x="300" y="598"></text>
+        <text id="hudInfo2" x="300" y="618"></text>
       </g>
     </g>
 
@@ -268,65 +277,78 @@ export function buildCabinet(root) {
   <rect x="20" y="818" width="560" height="224" rx="6" fill="#0d0c0b" stroke="url(#gBrass)" stroke-width="3.5"/>
   <rect x="28" y="826" width="544" height="208" rx="4" fill="#090807" stroke="#e8c030" stroke-width="2"/>
   <rect x="34" y="832" width="532" height="196" rx="3" fill="none" stroke="#e8c030" stroke-width="1.2"/>
-  ${groupBox(44, 76, '#f2c21c', 'PAY')}
-  ${groupBox(132, 148, '#f08a1a', 'WIN ↔ CREDIT')}
-  ${groupBox(292, 148, '#d8281c', 'DOUBLE UP BET', '#fff')}
+  ${groupBox(44, 76, '#f2c21c', '撤 退')}
+  ${groupBox(132, 148, '#f08a1a', '收分　　重押')}
+  ${groupBox(292, 148, '#d8281c', '比大小 DOUBLE UP', '#fff')}
   ${groupBox(456, 76, '#23a8c8', 'START', '#07303c')}
   <g id="controls">
-    ${keyButton({ act: 'cash', cx: 82, cy: 881, hitW: 76, id: 'btn-cash', aria: '退幣，領回所有分數' })}
-    ${keyButton({ act: 'toCredit', cx: 168, cy: 881, hitW: 72, id: 'btn-tocredit', aria: '得分轉到投幣分數，按住可連續轉' })}
-    ${keyButton({ act: 'toWin', cx: 244, cy: 881, hitW: 72, id: 'btn-towin', aria: '投幣分數轉到得分，按住可連續轉' })}
+    ${keyButton({ act: 'retreat', cx: 82, cy: 881, hitW: 76, id: 'btn-retreat', aria: '撤退，結束這一輪' })}
+    ${keyButton({ act: 'collect', cx: 168, cy: 881, hitW: 72, id: 'btn-collect', aria: '收分，把中獎得分轉入軍資' })}
+    ${keyButton({ act: 'repeat', cx: 244, cy: 881, hitW: 72, id: 'btn-repeat', aria: '重押，押注和上一局一樣' })}
     ${keyButton({ act: 'small', cx: 328, cy: 881, hitW: 72, id: 'btn-small', aria: '猜小（1 到 6）' })}
     ${keyButton({ act: 'large', cx: 404, cy: 881, hitW: 72, id: 'btn-large', aria: '猜大（8 到 13）' })}
-    ${keyButton({ act: 'start', cx: 494, cy: 881, hitW: 76, id: 'btn-start', aria: '開始，啟動跑燈；有得分時按下可把得分轉入投幣分數' })}
+    ${keyButton({ act: 'start', cx: 494, cy: 881, hitW: 76, id: 'btn-start', aria: '開始，啟動跑燈；有得分時按下可收分' })}
   </g>
   <g>
-    ${keyCaption(82, '退幣')}${keyCaption(168, '得分→')}${keyCaption(244, '→得分')}
+    ${keyCaption(82, '撤退')}${keyCaption(168, '收分')}${keyCaption(244, '重押')}
     ${keyCaption(328, '猜小', '#fff')}${keyCaption(404, '猜大', '#fff')}${keyCaption(494, '開始', '#07303c')}
   </g>
   <rect x="38" y="928" width="524" height="94" rx="9" fill="#f4f1e6" stroke="#27a867" stroke-width="3.5"/>
   <g id="bets">${betBtns}</g>
   ${screw(36, 832, 3)}${screw(564, 832, 3)}${screw(36, 1026, 3)}${screw(564, 1026, 3)}
 
-  <!-- 現金牌與音效開關 -->
-  <rect x="22" y="1048" width="556" height="30" rx="4" fill="#1b0f08" fill-opacity=".6"/>
-  <g class="btn" id="btn-sound" data-act="sound" role="switch" tabindex="0" aria-checked="true" aria-label="音效開關">
-    <rect x="30" y="1048" width="104" height="30" fill="transparent" class="hit"/>
-    <text x="36" y="1068" font-family="${FONT_SANS}" font-weight="900" font-size="13" fill="#e8cf8d">音效</text>
-    <rect x="76" y="1054" width="46" height="18" rx="9" fill="#0b0705" stroke="url(#gBrass)" stroke-width="2"/>
-    <g class="cap"><circle id="soundKnob" cx="99" cy="1063" r="7.5" fill="url(#gChrome)" stroke="#333" stroke-width="1"/></g>
+  <!-- 武將（左 6 格）與計策（右 3 格）：點一下看說明；計策可在押注前使用 -->
+  <rect x="20" y="1046" width="560" height="126" rx="6" fill="#120a06" stroke="url(#gBrass)" stroke-width="3"/>
+  <text x="32" y="1064" font-family="${FONT_SANS}" font-weight="900" font-size="12" fill="#e8c060" letter-spacing="2">武將</text>
+  <text id="synergyText" x="80" y="1064" font-family="${FONT_SANS}" font-weight="800" font-size="11" fill="#ff9a5a"></text>
+  <text x="398" y="1064" font-family="${FONT_SANS}" font-weight="900" font-size="12" fill="#e8c060" letter-spacing="2">計策</text>
+  <text id="armedText" x="440" y="1064" font-family="${FONT_SANS}" font-weight="800" font-size="11" fill="#7ad0ff"></text>
+  <g class="btn card-slot" id="gen-0" data-act="general" data-arg="0" role="button" tabindex="0" aria-label="武將欄位 1">
+    <g class="cap"><rect x="28" y="1072" width="54" height="92" rx="7" fill="none" stroke="#6a5a40" stroke-width="1.4" stroke-dasharray="4 3"/><g class="card-face"></g></g>
+    <rect class="dim" x="28" y="1072" width="54" height="92" rx="7" fill="#000" opacity="0"/><rect class="glow" x="28" y="1072" width="54" height="92" rx="7" fill="#ffe9a0" opacity="0"/>
+    <rect class="hit" x="26" y="1066" width="58" height="104" fill="transparent"/>
   </g>
-  <rect x="170" y="1048" width="262" height="30" rx="4" fill="url(#gBrass)" stroke="#4a3210" stroke-width="1.5"/>
-  <rect x="174" y="1051" width="254" height="24" rx="3" fill="#0a0504"/>
-  <text x="184" y="1068" font-family="${FONT_SANS}" font-weight="900" font-size="13" fill="#e8b24a">身上現金 NT$</text>
-  <g id="pocketLed"></g>
-  <!-- 機台貼紙（實機常見的黃底黑字警示貼紙，邊角磨損） -->
-  <g transform="rotate(-1.2 505 1063)">
-    <rect x="440" y="1050" width="132" height="27" rx="2" fill="#f0c020" stroke="#3a2a06" stroke-width="1"/>
-    <path d="M440 1050H572V1055H440Z" fill="#1c1c1c" opacity=".9"/>
-    <path d="M444 1050l8 5M460 1050l8 5M476 1050l8 5M492 1050l8 5M508 1050l8 5M524 1050l8 5M540 1050l8 5M556 1050l8 5" stroke="#f0c020" stroke-width="3"/>
-    <text x="506" y="1067" text-anchor="middle" font-family="${FONT_SANS}" font-weight="900" font-size="9.5" fill="#241a04">本機為娛樂類機台</text>
-    <text x="506" y="1075.500" text-anchor="middle" font-family="${FONT_SANS}" font-weight="900" font-size="8.5" fill="#241a04">不得兌換現金　無真實金錢</text>
-    <path d="M566 1077l6-6v6Z" fill="#8a6a10" opacity=".7"/>
+  <g class="btn card-slot" id="gen-1" data-act="general" data-arg="1" role="button" tabindex="0" aria-label="武將欄位 2">
+    <g class="cap"><rect x="88" y="1072" width="54" height="92" rx="7" fill="none" stroke="#6a5a40" stroke-width="1.4" stroke-dasharray="4 3"/><g class="card-face"></g></g>
+    <rect class="dim" x="88" y="1072" width="54" height="92" rx="7" fill="#000" opacity="0"/><rect class="glow" x="88" y="1072" width="54" height="92" rx="7" fill="#ffe9a0" opacity="0"/>
+    <rect class="hit" x="86" y="1066" width="58" height="104" fill="transparent"/>
+  </g>
+  <g class="btn card-slot" id="gen-2" data-act="general" data-arg="2" role="button" tabindex="0" aria-label="武將欄位 3">
+    <g class="cap"><rect x="148" y="1072" width="54" height="92" rx="7" fill="none" stroke="#6a5a40" stroke-width="1.4" stroke-dasharray="4 3"/><g class="card-face"></g></g>
+    <rect class="dim" x="148" y="1072" width="54" height="92" rx="7" fill="#000" opacity="0"/><rect class="glow" x="148" y="1072" width="54" height="92" rx="7" fill="#ffe9a0" opacity="0"/>
+    <rect class="hit" x="146" y="1066" width="58" height="104" fill="transparent"/>
+  </g>
+  <g class="btn card-slot" id="gen-3" data-act="general" data-arg="3" role="button" tabindex="0" aria-label="武將欄位 4">
+    <g class="cap"><rect x="208" y="1072" width="54" height="92" rx="7" fill="none" stroke="#6a5a40" stroke-width="1.4" stroke-dasharray="4 3"/><g class="card-face"></g></g>
+    <rect class="dim" x="208" y="1072" width="54" height="92" rx="7" fill="#000" opacity="0"/><rect class="glow" x="208" y="1072" width="54" height="92" rx="7" fill="#ffe9a0" opacity="0"/>
+    <rect class="hit" x="206" y="1066" width="58" height="104" fill="transparent"/>
+  </g>
+  <g class="btn card-slot" id="gen-4" data-act="general" data-arg="4" role="button" tabindex="0" aria-label="武將欄位 5">
+    <g class="cap"><rect x="268" y="1072" width="54" height="92" rx="7" fill="none" stroke="#6a5a40" stroke-width="1.4" stroke-dasharray="4 3"/><g class="card-face"></g></g>
+    <rect class="dim" x="268" y="1072" width="54" height="92" rx="7" fill="#000" opacity="0"/><rect class="glow" x="268" y="1072" width="54" height="92" rx="7" fill="#ffe9a0" opacity="0"/>
+    <rect class="hit" x="266" y="1066" width="58" height="104" fill="transparent"/>
+  </g>
+  <g class="btn card-slot" id="gen-5" data-act="general" data-arg="5" role="button" tabindex="0" aria-label="武將欄位 6">
+    <g class="cap"><rect x="328" y="1072" width="54" height="92" rx="7" fill="none" stroke="#6a5a40" stroke-width="1.4" stroke-dasharray="4 3"/><g class="card-face"></g></g>
+    <rect class="dim" x="328" y="1072" width="54" height="92" rx="7" fill="#000" opacity="0"/><rect class="glow" x="328" y="1072" width="54" height="92" rx="7" fill="#ffe9a0" opacity="0"/>
+    <rect class="hit" x="326" y="1066" width="58" height="104" fill="transparent"/>
+  </g>
+  <g class="btn card-slot" id="tac-0" data-act="tactic" data-arg="0" role="button" tabindex="0" aria-label="計策欄位 1">
+    <g class="cap"><rect x="398" y="1072" width="54" height="92" rx="7" fill="none" stroke="#6a5a40" stroke-width="1.4" stroke-dasharray="4 3"/><g class="card-face"></g></g>
+    <rect class="dim" x="398" y="1072" width="54" height="92" rx="7" fill="#000" opacity="0"/><rect class="glow" x="398" y="1072" width="54" height="92" rx="7" fill="#ffe9a0" opacity="0"/>
+    <rect class="hit" x="396" y="1066" width="58" height="104" fill="transparent"/>
+  </g>
+  <g class="btn card-slot" id="tac-1" data-act="tactic" data-arg="1" role="button" tabindex="0" aria-label="計策欄位 2">
+    <g class="cap"><rect x="458" y="1072" width="54" height="92" rx="7" fill="none" stroke="#6a5a40" stroke-width="1.4" stroke-dasharray="4 3"/><g class="card-face"></g></g>
+    <rect class="dim" x="458" y="1072" width="54" height="92" rx="7" fill="#000" opacity="0"/><rect class="glow" x="458" y="1072" width="54" height="92" rx="7" fill="#ffe9a0" opacity="0"/>
+    <rect class="hit" x="456" y="1066" width="58" height="104" fill="transparent"/>
+  </g>
+  <g class="btn card-slot" id="tac-2" data-act="tactic" data-arg="2" role="button" tabindex="0" aria-label="計策欄位 3">
+    <g class="cap"><rect x="518" y="1072" width="54" height="92" rx="7" fill="none" stroke="#6a5a40" stroke-width="1.4" stroke-dasharray="4 3"/><g class="card-face"></g></g>
+    <rect class="dim" x="518" y="1072" width="54" height="92" rx="7" fill="#000" opacity="0"/><rect class="glow" x="518" y="1072" width="54" height="92" rx="7" fill="#ffe9a0" opacity="0"/>
+    <rect class="hit" x="516" y="1066" width="58" height="104" fill="transparent"/>
   </g>
 
-  <!-- 金屬退幣盤 -->
-  <g transform="translate(0 16)">
-    <g id="tray" role="button" tabindex="0" aria-label="退幣盤，點一下取走硬幣" data-act="scoop">
-      <path d="M52 1084H548L566 1146H34Z" fill="#1a0f08"/>
-      <path d="M58 1082H542L558 1136H42Z" fill="url(#gChrome)" stroke="#3a3d40" stroke-width="2"/>
-      <rect x="96" y="1082" width="408" height="56" rx="12" fill="url(#gTray)" stroke="#1c1e20" stroke-width="3"/>
-      <rect x="104" y="1086" width="392" height="46" rx="10" fill="#15171a"/>
-      <g clip-path="url(#cpTray)" transform="translate(0 -4)">
-        <rect x="104" y="1090" width="392" height="46" fill="url(#gTray)" opacity=".55"/>
-        <path d="M118 1100H300M330 1100H470" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
-        <g id="trayCoins"></g>
-      </g>
-      <path d="M42 1136H558L566 1146H34Z" fill="url(#gChrome)" opacity=".9"/>
-      ${screw(70, 1112, 3.4)}${screw(530, 1112, 3.4)}
-      <rect x="34" y="1074" width="532" height="76" fill="transparent" class="hit"/>
-    </g>
-  </g>
   <g id="flyLayer" pointer-events="none"></g>
 
   <!-- 老化：刮痕、污漬、暗角 -->
@@ -350,16 +372,17 @@ export function buildCabinet(root) {
   // 五位數寬 = (5*38-8)*0.8 = 145.6，置中於各自的 262 寬盒子；高 44*0.8 = 35.2
   led.win.el.setAttribute('transform', `translate(${34 + (262 - 145.6) / 2} 132) scale(0.8)`);
   led.credit.el.setAttribute('transform', `translate(${304 + (262 - 145.6) / 2} 132) scale(0.8)`);
-  const pocketLed = sevenSegment(el.querySelector('#pocketLed'), { digits: 5, x: 304, y: 1053, scale: 0.4, on: '#ffb02e', off: '#241406', gap: 6 });
+  const spinsLed = sevenSegment(el.querySelector('#spinsLed'), { digits: 2, x: 0, y: 0, scale: 0.7, on: '#ffb02e', off: '#241406' });
+  spinsLed.el.setAttribute('transform', `translate(${190 - 47.6 / 2} 423) scale(0.7)`);
   const duDigits = sevenSegment(el.querySelector('#duDigits'), { digits: 2, x: 0, y: 0, scale: 0.7, on: '#ff3b1f' });
-  duDigits.el.setAttribute('transform', `translate(${300 - 47.6 / 2} 437) scale(0.7)`);
+  duDigits.el.setAttribute('transform', `translate(${410 - 47.6 / 2} 423) scale(0.7)`);
   const betDigits = {};
   BET_LAYOUT.forEach((id, i) => {
     const x = 30 + i * colW;
     betDigits[id] = sevenSegment(el.querySelector(`#bw-${id}`), { digits: 2, x: 0, y: 0, scale: 0.5, on: '#ff3b1f' });
     betDigits[id].el.setAttribute('transform', `translate(${x + (colW - 34) / 2} 778) scale(0.5)`);
   });
-  led.credit.set(''); led.win.set(''); pocketLed.set(''); duDigits.set('');
+  led.credit.set(''); led.win.set(''); spinsLed.set(''); duDigits.set('');
 
   const lamps = LAMPS.map((_, i) => el.querySelector(`#lamp-${i}`));
   const buttons = {};
@@ -369,7 +392,19 @@ export function buildCabinet(root) {
     svg: el,
     lamps,
     led,
-    pocketLed,
+    spinsLed,
+    hud: {
+      stage: el.querySelector('#hudStage'),
+      boss: el.querySelector('#hudBoss'),
+      bar: el.querySelector('#hudBar'),
+      merit: el.querySelector('#hudMerit'),
+      info: [0, 1, 2].map((i) => el.querySelector(`#hudInfo${i}`)),
+      synergy: el.querySelector('#synergyText'),
+      armed: el.querySelector('#armedText'),
+    },
+    genSlots: [0, 1, 2, 3, 4, 5].map((i) => el.querySelector(`#gen-${i}`)),
+    tacSlots: [0, 1, 2].map((i) => el.querySelector(`#tac-${i}`)),
+    soundKnobX: { on: 72, off: 48 },
     duDigits,
     betDigits,
     buttons,
@@ -377,9 +412,7 @@ export function buildCabinet(root) {
     msg2: el.querySelector('#msg2'),
     slotLamp: el.querySelector('#slotLampLit'),
     slotLight: el.querySelector('#slotLight'),
-    trayCoins: el.querySelector('#trayCoins'),
     flyLayer: el.querySelector('#flyLayer'),
     soundKnob: el.querySelector('#soundKnob'),
-    tray: el.querySelector('#tray'),
   };
 }

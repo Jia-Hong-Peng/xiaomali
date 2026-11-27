@@ -16,5 +16,5 @@ const audio = new AudioEngine();
 // ?quick：略過開機自我檢測（自動化測試用）
 const game = new Game(root, { audio, powerOn: !location.search.includes('quick') });
 // 供自動化測試與除錯使用（不影響遊戲規則；所有規則仍由引擎判定）
-window.__xiaomali = { game, audio, machine: game.machine, ATTRACT };
+window.__xiaomali = { game, audio, get machine() { return game.machine; }, get run() { return game.run; }, ATTRACT };
 document.documentElement.classList.add('ready');

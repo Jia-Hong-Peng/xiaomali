@@ -25,14 +25,14 @@ export const DOUBLE_UP = { min: 1, max: 13, small: [1, 6], large: [8, 13], facto
 
 // 八門押注圖案。mults 為文件所載倍數（VERIFIED）。
 export const SYMBOLS = [
-  { id: 'apple',      name: '蘋果',   short: '蘋果', mults: [5] },
-  { id: 'orange',     name: '橘子',   short: '橘子', mults: [2, 10] },
-  { id: 'papaya',     name: '木瓜',   short: '木瓜', mults: [2, 15] },
-  { id: 'bell',       name: '鈴鐺',   short: '鈴鐺', mults: [2, 20] },
-  { id: 'watermelon', name: '西瓜',   short: '西瓜', mults: [2, 20] },
-  { id: 'star',       name: '雙子星', short: '雙星', mults: [2, 30] },
-  { id: 'seven',      name: '雙七',   short: '77',   mults: [2, 40] },
-  { id: 'bar',        name: 'BAR',    short: 'BAR',  mults: [25, 50, 100] },
+  { id: 'apple',      name: '仙桃',   short: '仙桃', mults: [5] },
+  { id: 'orange',     name: '美酒',   short: '美酒', mults: [2, 10] },
+  { id: 'papaya',     name: '戰馬',   short: '戰馬', mults: [2, 15] },
+  { id: 'bell',       name: '戰鼓',   short: '戰鼓', mults: [2, 20] },
+  { id: 'watermelon', name: '帥旗',   short: '帥旗', mults: [2, 20] },
+  { id: 'star',       name: '虎符',   short: '虎符', mults: [2, 30] },
+  { id: 'seven',      name: '七星',   short: '七星', mults: [2, 40] },
+  { id: 'bar',        name: '玉璽',   short: '玉璽', mults: [25, 50, 100] },
 ];
 
 // 24 個燈位，從左上角順時針（7×7 外框：四角 + 每邊 5 格）。
