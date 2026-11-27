@@ -62,12 +62,13 @@ function drawLamp(randomInt, candidates, weights = LAMPS.map((l) => l.weight)) {
 }
 
 /** 抽出一局的停燈結果：主燈位；若為 ONCE MORE，再隨機贈送 1–3 個不重複的燈。 */
-export function drawSpin(randomInt = cryptoRandomInt) {
+export function drawSpin(randomInt = cryptoRandomInt, { extraBonus = 0, forceOnceMore = false, noBonus = false } = {}) {
   const all = LAMPS.map((_, i) => i);
-  const target = drawLamp(randomInt, all);
+  // forceOnceMore：計策「借東風」，明示在卡牌上的效果，不是隱藏機率
+  const target = forceOnceMore ? OM_LAMPS[randomInt(OM_LAMPS.length)] : drawLamp(randomInt, all);
   const bonus = [];
-  if (LAMPS[target].symbol === ONCE_MORE) {
-    const k = randomInt(BONUS_MAX_LAMPS) + 1;
+  if (LAMPS[target].symbol === ONCE_MORE && !noBonus) {
+    const k = Math.min(PRIZE_LAMPS.length, randomInt(BONUS_MAX_LAMPS) + 1 + extraBonus);
     let pool = PRIZE_LAMPS.slice();
     for (let n = 0; n < k; n++) {
       const pick = drawLamp(randomInt, pool);
@@ -182,12 +183,28 @@ export class Machine {
   }
 
   /** 按下 START：僅在 idle 且有押注時抽結果並鎖定。得分狀態下的 START 由 UI 呼叫 collect()。 */
-  start() {
+  /**
+   * opts（三國闖關用，未傳時與原版完全相同）：
+   *   extraBonus / forceOnceMore / noBonus：傳給 drawSpin
+   *   adjacent：停燈位置左右兩盞燈也一起結算（計策「火燒連營」）
+   *   modify(hits)：依武將效果調整每一筆中獎金額，回傳新的 hits
+   */
+  start(opts = {}) {
     const s = this.state;
     if (s.phase !== 'idle') return fail('busy');          // 防止重複 START
     if (this.totalBet <= 0) return fail('no-bet');
-    const { target, bonus } = drawSpin(this.randomInt);
-    const { hits, payout } = evaluate(s.bets, target, bonus);
+    const { target, bonus } = drawSpin(this.randomInt, opts);
+    if (opts.adjacent) {
+      for (const d of [-1, 1]) {
+        const j = (target + d + NUM_LAMPS) % NUM_LAMPS;
+        if (LAMPS[j].symbol !== ONCE_MORE && j !== target && !bonus.includes(j)) bonus.push(j);
+      }
+    }
+    let { hits } = evaluate(s.bets, target, bonus);
+    if (typeof opts.modify === 'function') {
+      hits = opts.modify(hits).map((h) => ({ ...h, amount: Math.max(0, Math.floor(h.amount)) })).filter((h) => h.amount > 0);
+    }
+    const payout = hits.reduce((a, h) => a + h.amount, 0);
     const stake = this.totalBet;
     s.phase = 'spinning';
     s.pending = { target, bonus, hits, payout, stake, bets: { ...s.bets } };
@@ -208,14 +225,14 @@ export class Machine {
   }
 
   /** 猜大小：只有得分狀態可玩。猜對得分 ×2，猜錯得分歸零。 */
-  guess(side) {
+  guess(side, factor = DOUBLE_UP.factor) {
     const s = this.state;
     if (s.phase !== 'win' || s.win <= 0) return fail('not-in-win');
     if (side !== 'small' && side !== 'large') return fail('bad-side');
     const n = this.randomInt(DOUBLE_UP.max - DOUBLE_UP.min + 1) + DOUBLE_UP.min;
     const won = doubleUpResult(n, side);
     if (won) {
-      s.win = Math.min(s.win * DOUBLE_UP.factor, MAX_CREDIT);
+      s.win = Math.min(s.win * factor, MAX_CREDIT);
     } else {
       s.win = 0;
       s.phase = 'idle';
